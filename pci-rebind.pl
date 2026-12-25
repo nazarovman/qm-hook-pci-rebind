@@ -2,7 +2,7 @@
 use strict;
 use warnings;
 use POSIX qw(strftime);
-use File::Basename;
+use File::Basename qw(dirname basename);
 
 my $VMID = shift;
 my $PHASE = shift;
@@ -79,13 +79,6 @@ if ($PHASE eq 'post-stop') {
 
     print "----------------------------------------\n";
     print "=== All devices processed ===\n";
-}
-
-sub basename {
-    my $path = shift;
-    $path =~ s|/+$||;
-    my @parts = split('/', $path);
-    return $parts[-1] || '/';
 }
 
 exit 0;
